@@ -40,11 +40,6 @@
       src: badgeIcon('#1877f2', '#ffffff', '<path d="M35.5 52V34h5.6l.9-6.6h-6.5v-4.2c0-1.9.5-3.2 3.3-3.2H42v-5.9c-.6-.1-2.7-.3-5.1-.3-5.1 0-8.6 3.1-8.6 8.8v4.8H22.5V34h5.8v18h7.2z"/>', true)
     },
     {
-      id: 'twitter-circle',
-      name: 'X / Twitter',
-      src: badgeIcon('#111827', '#ffffff', '<path d="M43.2 18h5.2L37 31l13.4 17H39.9l-8.2-10.7L22.3 48H17l12.2-13.9L16.4 18h10.8l7.4 9.8L43.2 18zm-1.8 27h2.9L25.5 20.9h-3.1L41.4 45z"/>', true)
-    },
-    {
       id: 'youtube',
       name: 'YouTube',
       src: badgeIcon('#ff0000', '#ffffff', '<path d="M27 23l15 9-15 9V23z"/>', false)
@@ -138,11 +133,6 @@
       id: 'wifi-circle',
       name: 'WiFi',
       src: strokeBadgeIcon('#0284c7', '#ffffff', '<path d="M17 26a21 21 0 0130 0"/><path d="M22 32a14 14 0 0120 0"/><path d="M27 38a7 7 0 0110 0"/><circle cx="32" cy="44" r="1.5" fill="#ffffff"/>', true)
-    },
-    {
-      id: 'bitcoin',
-      name: 'Bitcoin',
-      src: badgeIcon('#f7931a', '#ffffff', '<path d="M37.4 30.8c2-.7 3.3-2.1 3-4.6-.4-3-2.8-4.1-6.2-4.4V17h-2.8v4.6c-.7 0-1.5 0-2.3.1V17h-2.8v4.8h-5.6v3h2.1c1.1 0 1.4.6 1.4 1.2v12.2c0 .6-.3 1.1-1.1 1.1h-2.1l-.5 3.3h5.3V47h2.8v-4.5c.8 0 1.5 0 2.3-.1V47h2.8v-4.7c4.7-.3 8-1.5 8.4-6 .3-3.5-1.4-5-4.1-5.5zm-8.5-5.7c1.6 0 6.5-.5 6.5 2.7 0 3.1-4.9 2.7-6.5 2.7v-5.4zm0 13.7v-6c1.9 0 7.7-.5 7.7 3 0 3.4-5.8 3-7.7 3z"/>', true)
     }
   ];
 
@@ -179,17 +169,6 @@
         customEyeColor: true, eyeFrameColor: '#1877f2', eyeBallColor: '#0b4ca6',
         bodyShape: 'round', eyeFrameShape: 'frame2', eyeBallShape: 'ball2',
         logoId: 'facebook-circle', logoRemoveBg: true
-      }
-    },
-    {
-      id: 'twitter',
-      name: 'X / Dark',
-      desc: 'Minimalist obsidian',
-      config: {
-        colorMode: 'solid', fgColor: '#111827', bgColor: '#ffffff',
-        customEyeColor: true, eyeFrameColor: '#0ea5e9', eyeBallColor: '#111827',
-        bodyShape: 'circular', eyeFrameShape: 'frame4', eyeBallShape: 'ball5',
-        logoId: 'twitter-circle', logoRemoveBg: true
       }
     },
     {
@@ -278,17 +257,6 @@
         customEyeColor: true, eyeFrameColor: '#dc2626', eyeBallColor: '#09090b',
         bodyShape: 'pointed', eyeFrameShape: 'frame13', eyeBallShape: 'ball11',
         logoId: null
-      }
-    },
-    {
-      id: 'bitcoin',
-      name: 'Bitcoin',
-      desc: 'Gold-amber crypto badge',
-      config: {
-        colorMode: 'gradient', gradType: 'linear', gradDir: 'diag', gradStart: '#f7931a', gradEnd: '#b45309', gradBg: '#ffffff',
-        customEyeColor: true, eyeFrameColor: '#1f2937', eyeBallColor: '#f7931a',
-        bodyShape: 'diamond', eyeFrameShape: 'frame8', eyeBallShape: 'ball10',
-        logoId: 'bitcoin', logoRemoveBg: true
       }
     }
   ];

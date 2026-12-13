@@ -173,10 +173,10 @@
             parts.push(rectPath(x + 0.07, y + 0.07, 0.86, 0.86));
             break;
           case 'dot':
-            parts.push(circlePath(cx, cy, 0.42));
+            parts.push(circlePath(cx, cy, 0.45));
             break;
           case 'circle':
-            parts.push(circlePath(cx, cy, 0.49));
+            parts.push(circlePath(cx, cy, 0.5));
             break;
           case 'circle-zebra': {
             const tl = !lft ? 0.48 : 0;
@@ -203,10 +203,10 @@
             break;
           }
           case 'edge-cut':
-            parts.push(chamferPath(x + 0.02, y + 0.02, 0.96, 0.96, 0.34, 0, 0.34, 0));
+            parts.push(chamferPath(x + 0.01, y + 0.01, 0.98, 0.98, 0.25, 0, 0.25, 0));
             break;
           case 'edge-cut-smooth':
-            parts.push(roundCornersPath(x + 0.02, y + 0.02, 0.96, 0.96, 0.46, 0.04, 0.46, 0.04));
+            parts.push(roundCornersPath(x + 0.01, y + 0.01, 0.98, 0.98, 0.36, 0.04, 0.36, 0.04));
             break;
           case 'japnese':
             parts.push(roundCornersPath(x + 0.02, y + 0.14, 0.96, 0.72, 0.22, 0.22, 0.22, 0.22));
@@ -227,11 +227,11 @@
             break;
           case 'pointed-in':
             parts.push(
-              `M ${n(x + 0.04)} ${n(y + 0.04)} ` +
-              `C ${n(cx)} ${n(y + 0.2)} ${n(cx)} ${n(y + 0.2)} ${n(x + 0.96)} ${n(y + 0.04)} ` +
-              `C ${n(x + 0.8)} ${n(cy)} ${n(x + 0.8)} ${n(cy)} ${n(x + 0.96)} ${n(y + 0.96)} ` +
-              `C ${n(cx)} ${n(y + 0.8)} ${n(cx)} ${n(y + 0.8)} ${n(x + 0.04)} ${n(y + 0.96)} ` +
-              `C ${n(x + 0.2)} ${n(cy)} ${n(x + 0.2)} ${n(cy)} ${n(x + 0.04)} ${n(y + 0.04)} Z`
+              `M ${n(x + 0.01)} ${n(y + 0.01)} ` +
+              `C ${n(cx)} ${n(y + 0.14)} ${n(cx)} ${n(y + 0.14)} ${n(x + 0.99)} ${n(y + 0.01)} ` +
+              `C ${n(x + 0.86)} ${n(cy)} ${n(x + 0.86)} ${n(cy)} ${n(x + 0.99)} ${n(y + 0.99)} ` +
+              `C ${n(cx)} ${n(y + 0.86)} ${n(cx)} ${n(y + 0.86)} ${n(x + 0.01)} ${n(y + 0.99)} ` +
+              `C ${n(x + 0.14)} ${n(cy)} ${n(x + 0.14)} ${n(cy)} ${n(x + 0.01)} ${n(y + 0.01)} Z`
             );
             break;
           case 'pointed-in-smooth': {
@@ -268,10 +268,10 @@
             parts.push(roundCornersPath(x + 0.03, y + 0.03, 0.94, 0.94, 0.48, 0, 0.48, 0));
             break;
           case 'star':
-            parts.push(star4Path(cx, cy, 0.5, 0.21));
+            parts.push(star4Path(cx, cy, 0.53, 0.28));
             break;
           case 'diamond':
-            parts.push(diamondPath(cx, cy, 0.48, 0.48));
+            parts.push(diamondPath(cx, cy, 0.51, 0.51));
             break;
           case 'square':
           default:
@@ -308,10 +308,10 @@
       case 'frame12': {
         const seg = [];
         for (let i = 0; i < 6; i++) {
-          seg.push(circlePath(x + 0.5 + i, y + 0.5, 0.45));
-          seg.push(circlePath(x + 6.5, y + 0.5 + i, 0.45));
-          seg.push(circlePath(x + 6.5 - i, y + 6.5, 0.45));
-          seg.push(circlePath(x + 0.5, y + 6.5 - i, 0.45));
+          seg.push(circlePath(x + 0.5 + i, y + 0.5, 0.53));
+          seg.push(circlePath(x + 6.5, y + 0.5 + i, 0.53));
+          seg.push(circlePath(x + 6.5 - i, y + 6.5, 0.53));
+          seg.push(circlePath(x + 0.5, y + 6.5 - i, 0.53));
         }
         return seg.join(' ');
       }
@@ -366,10 +366,11 @@
         ].join(' ');
       case 'ball14':
         return [
-          circlePath(bx + 0.75, by + 0.75, 0.68),
-          circlePath(bx + 2.25, by + 0.75, 0.68),
-          circlePath(bx + 2.25, by + 2.25, 0.68),
-          circlePath(bx + 0.75, by + 2.25, 0.68)
+          circlePath(bx + 0.78, by + 0.78, 0.78),
+          circlePath(bx + 2.22, by + 0.78, 0.78),
+          circlePath(bx + 2.22, by + 2.22, 0.78),
+          circlePath(bx + 0.78, by + 2.22, 0.78),
+          rectPath(bx + 0.85, by + 0.85, 1.3, 1.3)
         ].join(' ');
       case 'ball15':
         return roundCornersPath(bx, by + 0.25, 3, 2.5, 1.25, 1.25, 1.25, 1.25);
@@ -380,7 +381,7 @@
       case 'ball18':
         return roundCornersPath(bx, by, 3, 3, 1.4, 0.3, 1.4, 0.3);
       case 'ball19':
-        return `${circlePath(cx, cy, 1.5)} ${circlePath(cx, cy, 0.95)} ${circlePath(cx, cy, 0.55)}`;
+        return `${circlePath(cx, cy, 1.5)} ${circlePath(cx, cy, 1.05)} ${circlePath(cx, cy, 0.78)}`;
       case 'ball0':
       default:
         return rectPath(bx, by, 3, 3);
@@ -491,15 +492,79 @@
     ctx.save();
     ctx.scale(scale, scale);
 
-    if (geom.bodyPath) {
+    if ((state.bodyShape || 'square') === 'square') {
+      ctx.restore();
+      ctx.save();
+      ctx.fillStyle = fgPaint;
+      // Pixel-snap square modules so non-integer canvas sizes stay razor-sharp without gray edge blur
+      const { modules, count } = matrix;
+      const ox = geom.ox, oy = geom.oy;
+      const cutout = geom.logoMetrics ? geom.logoMetrics.cutoutRect : null;
+      for (let r = 0; r < count; r++) {
+        for (let c = 0; c < count; c++) {
+          if (!modules[r][c] || isFinderCell(r, c, count) || isLogoCutoutCell(r, c, count, cutout)) continue;
+          const x0 = Math.round((ox + c) * scale);
+          const y0 = Math.round((oy + r) * scale);
+          const x1 = Math.round((ox + c + 1) * scale);
+          const y1 = Math.round((oy + r + 1) * scale);
+          ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
+        }
+      }
+      ctx.restore();
+      ctx.save();
+      ctx.scale(scale, scale);
+    } else if (geom.bodyPath) {
       ctx.fillStyle = fgPaint;
       ctx.fill(new Path2D(geom.bodyPath), 'evenodd');
     }
-    ctx.fillStyle = eyeFramePaint;
-    ctx.fill(new Path2D(geom.eyeFramePath), 'evenodd');
 
-    ctx.fillStyle = eyeBallPaint;
-    ctx.fill(new Path2D(geom.eyeBallPath), 'evenodd');
+    if ((state.eyeFrameShape || 'frame0') === 'frame0') {
+      ctx.restore();
+      ctx.save();
+      ctx.fillStyle = eyeFramePaint;
+      const ox = geom.ox, oy = geom.oy, count = geom.count;
+      const eyeCoords = [[ox, oy], [ox + count - 7, oy], [ox, oy + count - 7]];
+      const snapRect = (mx, my, mw, mh) => {
+        const x0 = Math.round(mx * scale);
+        const y0 = Math.round(my * scale);
+        const x1 = Math.round((mx + mw) * scale);
+        const y1 = Math.round((my + mh) * scale);
+        ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
+      };
+      for (const [ex, ey] of eyeCoords) {
+        snapRect(ex, ey, 7, 1);
+        snapRect(ex, ey + 6, 7, 1);
+        snapRect(ex, ey + 1, 1, 5);
+        snapRect(ex + 6, ey + 1, 1, 5);
+      }
+      ctx.restore();
+      ctx.save();
+      ctx.scale(scale, scale);
+    } else {
+      ctx.fillStyle = eyeFramePaint;
+      ctx.fill(new Path2D(geom.eyeFramePath), 'evenodd');
+    }
+
+    if ((state.eyeBallShape || 'ball0') === 'ball0') {
+      ctx.restore();
+      ctx.save();
+      ctx.fillStyle = eyeBallPaint;
+      const ox = geom.ox, oy = geom.oy, count = geom.count;
+      const eyeCoords = [[ox, oy], [ox + count - 7, oy], [ox, oy + count - 7]];
+      for (const [ex, ey] of eyeCoords) {
+        const x0 = Math.round((ex + 2) * scale);
+        const y0 = Math.round((ey + 2) * scale);
+        const x1 = Math.round((ex + 5) * scale);
+        const y1 = Math.round((ey + 5) * scale);
+        ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
+      }
+      ctx.restore();
+      ctx.save();
+      ctx.scale(scale, scale);
+    } else {
+      ctx.fillStyle = eyeBallPaint;
+      ctx.fill(new Path2D(geom.eyeBallPath), 'evenodd');
+    }
 
     // Draw high-quality center logo inside the scaled or pixel-space coordinates
     if (state.logo && geom.logoMetrics) {

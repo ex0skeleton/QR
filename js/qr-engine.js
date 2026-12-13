@@ -417,13 +417,7 @@
     setFinder(count - 7, 0);
     setFinder(0, count - 7);
 
-    // Timing patterns
-    for (let i = 8; i < count - 8; i++) {
-      if (modules[i][6] === null) modules[i][6] = i % 2 === 0;
-      if (modules[6][i] === null) modules[6][i] = i % 2 === 0;
-    }
-
-    // Alignment patterns
+    // Alignment patterns (must be placed before timing patterns so row/col 6 alignments are not skipped)
     const pos = ALIGNMENT_PATTERNS[version - 1];
     for (let i = 0; i < pos.length; i++) {
       for (let j = 0; j < pos.length; j++) {
@@ -436,6 +430,12 @@
           }
         }
       }
+    }
+
+    // Timing patterns
+    for (let i = 8; i < count - 8; i++) {
+      if (modules[i][6] === null) modules[i][6] = i % 2 === 0;
+      if (modules[6][i] === null) modules[6][i] = i % 2 === 0;
     }
 
     // Format info (reserved first, then written)

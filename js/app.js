@@ -5,7 +5,6 @@
     type: 'url',
     vcardVer: '3.0',
     fbMode: 'url',
-    twMode: 'url',
     wifiHidden: false,
     colorMode: 'solid',
     fgColor: '#000000',
@@ -122,14 +121,13 @@
         return (document.getElementById('text-input') || {}).value || '';
       case 'email': {
         const to = val('email-to');
-        if (!to) return '';
-        const params = new URLSearchParams();
         const sub = val('email-subject');
         const body = (document.getElementById('email-body') || {}).value.trim();
-        if (sub) params.set('subject', sub);
-        if (body) params.set('body', body);
-        const q = params.toString();
-        return `mailto:${to}${q ? '?' + q : ''}`;
+        if (!to && !sub && !body) return '';
+        const params = [];
+        if (sub) params.push(`subject=${encodeURIComponent(sub)}`);
+        if (body) params.push(`body=${encodeURIComponent(body)}`);
+        return `mailto:${to}${params.length ? '?' + params.join('&') : ''}`;
       }
       case 'phone': {
         const p = val('phone-input');
@@ -153,7 +151,8 @@
         const pass = (document.getElementById('wifi-pass') || {}).value || '';
         const enc = val('wifi-enc') || 'nopass';
         const hid = state.wifiHidden ? 'true' : 'false';
-        return `WIFI:T:${enc};S:${wifiEsc(ssid)};P:${wifiEsc(pass)};H:${hid};;`;
+        const passPart = enc === 'nopass' ? '' : `P:${wifiEsc(pass)};`;
+        return `WIFI:T:${enc};S:${wifiEsc(ssid)};${passPart}H:${hid};;`;
       }
       case 'location': {
         const u = val('loc-url');
@@ -176,12 +175,14 @@
         const city = val('vcard-city');
         const zip = val('vcard-zip');
         const country = val('vcard-country');
-        if (!first && !last && !org && !mobile && !work && !email && !street) return '';
+        if (!first && !last && !org && !title && !mobile && !work && !email && !url && !street && !city && !zip && !country) {
+          return '';
+        }
 
         const full = [first, last].filter(Boolean).join(' ') || org;
         const lines = ['BEGIN:VCARD', `VERSION:${state.vcardVer}`];
-        lines.push(`N:${vcardEsc(last)};${vcardEsc(first)};;;`);
-        lines.push(`FN:${vcardEsc(full)}`);
+        if (first || last) lines.push(`N:${vcardEsc(last)};${vcardEsc(first)};;;`);
+        if (full) lines.push(`FN:${vcardEsc(full)}`);
         if (org) lines.push(`ORG:${vcardEsc(org)}`);
         if (title) lines.push(`TITLE:${vcardEsc(title)}`);
         if (mobile) lines.push(state.vcardVer === '2.1' ? `TEL;CELL:${vcardEsc(mobile)}` : `TEL;TYPE=CELL:${vcardEsc(mobile)}`);
@@ -196,6 +197,8 @@
         return lines.join('\r\n');
       }
       case 'mecard': {
+        const meEsc = (s) => String(s || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/:/g, '\\:').replace(/,/g, '\\,');
+        const meUrlEsc = (s) => String(s || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;');
         const first = val('me-first');
         const last = val('me-last');
         const phone = val('me-phone');
@@ -204,15 +207,15 @@
         const bday = val('me-bday').replace(/-/g, '');
         const addr = val('me-address');
         const note = val('me-note');
-        if (!first && !last && !phone && !email) return '';
+        if (!first && !last && !phone && !email && !url && !bday && !addr && !note) return '';
         const parts = ['MECARD:'];
-        if (first || last) parts.push(`N:${[last, first].filter(Boolean).join(',')};`);
-        if (phone) parts.push(`TEL:${phone};`);
-        if (email) parts.push(`EMAIL:${email};`);
-        if (url) parts.push(`URL:${url};`);
+        if (first || last) parts.push(`N:${[meEsc(last), meEsc(first)].filter(Boolean).join(',')};`);
+        if (phone) parts.push(`TEL:${meEsc(phone)};`);
+        if (email) parts.push(`EMAIL:${meEsc(email)};`);
+        if (url) parts.push(`URL:${meUrlEsc(url)};`);
         if (bday) parts.push(`BDAY:${bday};`);
-        if (addr) parts.push(`ADR:${addr};`);
-        if (note) parts.push(`NOTE:${note};`);
+        if (addr) parts.push(`ADR:${meEsc(addr)};`);
+        if (note) parts.push(`NOTE:${meEsc(note)};`);
         parts.push(';');
         return parts.join('');
       }
@@ -221,8 +224,9 @@
         const loc = val('evt-loc');
         const start = formatIcalDate(val('evt-start'));
         const end = formatIcalDate(val('evt-end'));
-        if (!title) return '';
-        const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'BEGIN:VEVENT', `SUMMARY:${vcardEsc(title)}`];
+        if (!title && !loc && !start && !end) return '';
+        const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'BEGIN:VEVENT'];
+        if (title) lines.push(`SUMMARY:${vcardEsc(title)}`);
         if (loc) lines.push(`LOCATION:${vcardEsc(loc)}`);
         if (start) lines.push(`DTSTART:${start}`);
         if (end) lines.push(`DTEND:${end}`);
@@ -236,22 +240,8 @@
           ? `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(u)}`
           : u;
       }
-      case 'twitter': {
-        if (state.twMode === 'tweet') {
-          const t = (document.getElementById('tw-text') || {}).value.trim();
-          return t ? `https://twitter.com/intent/tweet?text=${encodeURIComponent(t)}` : '';
-        }
-        return val('tw-url');
-      }
       case 'youtube':
         return val('yt-input');
-      case 'crypto': {
-        const coin = val('crypto-coin') || 'bitcoin';
-        const addr = val('crypto-addr');
-        const amt = val('crypto-amt');
-        if (!addr) return '';
-        return amt ? `${coin}:${addr}?amount=${encodeURIComponent(amt)}` : `${coin}:${addr}`;
-      }
       default:
         return '';
     }
@@ -336,7 +326,10 @@
       emptyNote.classList.remove('visible');
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const cssSize = window.innerWidth <= 960 ? 185 : 280;
-      const renderPx = Math.max(360, Math.round(cssSize * dpr));
+      const totalMods = result.matrix.count + Number(state.margin) * 2;
+      const minPx = Math.max(360, Math.round(cssSize * dpr));
+      const cellPx = Math.max(3, Math.ceil(minPx / totalMods));
+      const renderPx = totalMods * cellPx;
 
       canvasWrap.classList.toggle('is-transparent', Boolean(state.transparentBg));
       canvasWrap.style.backgroundColor = state.transparentBg ? '' : state.bgColor;
@@ -743,19 +736,6 @@
     });
   });
 
-  document.querySelectorAll('.tw-mode-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.twMode = btn.dataset.tw;
-      document.querySelectorAll('.tw-mode-btn').forEach((b) => {
-        b.classList.toggle('btn-active', b === btn);
-        b.classList.toggle('btn-passive', b !== btn);
-      });
-      document.getElementById('tw-url-wrap').style.display = state.twMode === 'url' ? 'block' : 'none';
-      document.getElementById('tw-tweet-wrap').style.display = state.twMode === 'tweet' ? 'block' : 'none';
-      renderPreview();
-    });
-  });
-
   document.getElementById('pw-toggle').addEventListener('click', () => {
     const inp = document.getElementById('wifi-pass');
     inp.type = inp.type === 'password' ? 'text' : 'password';
@@ -950,8 +930,6 @@
     document.getElementById('loc-lat').value = '48.8584';
     document.getElementById('loc-lng').value = '2.2945';
     document.getElementById('wifi-enc').value = 'WPA';
-    document.getElementById('crypto-coin').value = 'bitcoin';
-    document.getElementById('crypto-amt').value = '';
     document.getElementById('export-filename').value = 'qr-wiz';
     document.getElementById('text-char-count').textContent = '0 chars';
 

@@ -56,9 +56,7 @@
           <button type="button" class="btn btn-passive type-tab" data-type="mecard">MeCard</button>
           <button type="button" class="btn btn-passive type-tab" data-type="event">Event</button>
           <button type="button" class="btn btn-passive type-tab" data-type="facebook">Facebook</button>
-          <button type="button" class="btn btn-passive type-tab" data-type="twitter">X / Twitter</button>
           <button type="button" class="btn btn-passive type-tab" data-type="youtube">YouTube</button>
-          <button type="button" class="btn btn-passive type-tab" data-type="crypto">Crypto</button>
         </div>
 
         <div class="l2-tray">
@@ -321,51 +319,11 @@
             </div>
           </div>
 
-          <!-- Twitter / X -->
-          <div class="type-form" id="form-twitter">
-            <div class="radio-row">
-              <button type="button" class="btn btn-active btn-sm tw-mode-btn" data-tw="url">Profile URL</button>
-              <button type="button" class="btn btn-passive btn-sm tw-mode-btn" data-tw="tweet">Compose Post</button>
-            </div>
-            <div class="field" id="tw-url-wrap">
-              <label class="section-label" for="tw-url">X / Twitter Profile URL</label>
-              <input type="url" class="glass-input" id="tw-url" placeholder="https://x.com/username">
-            </div>
-            <div class="field" id="tw-tweet-wrap" style="display:none;">
-              <label class="section-label" for="tw-text">Post Text</label>
-              <textarea class="glass-input" id="tw-text" placeholder="Check out this QR code! #qrcode"></textarea>
-            </div>
-          </div>
-
           <!-- YouTube -->
           <div class="type-form" id="form-youtube">
             <div class="field">
               <label class="section-label" for="yt-input">YouTube URL</label>
               <input type="url" class="glass-input" id="yt-input" placeholder="https://youtube.com/watch?v=...">
-            </div>
-          </div>
-
-          <!-- Crypto -->
-          <div class="type-form" id="form-crypto">
-            <div class="field">
-              <label class="section-label" for="crypto-coin">Cryptocurrency</label>
-              <select class="glass-input" id="crypto-coin">
-                <option value="bitcoin" selected>Bitcoin (BTC)</option>
-                <option value="bitcoincash">Bitcoin Cash (BCH)</option>
-                <option value="ethereum">Ethereum (ETH)</option>
-                <option value="litecoin">Litecoin (LTC)</option>
-                <option value="dash">Dash (DASH)</option>
-              </select>
-            </div>
-            <div class="row2">
-              <div class="field">
-                <label class="section-label" for="crypto-addr">Wallet Address</label>
-                <input type="text" class="glass-input" id="crypto-addr" placeholder="1FwFqqh71mUTENcRe9q4s9AWFgoc8BA9ZU">
-              </div>
-              <div class="field">
-                <label class="section-label" for="crypto-amt">Amount (optional)</label>
-                <input type="number" class="glass-input" id="crypto-amt" placeholder="0.01" step="any" min="0">
-              </div>
             </div>
           </div>
         </div>
